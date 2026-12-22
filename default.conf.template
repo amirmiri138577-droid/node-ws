@@ -1,0 +1,41 @@
+server {
+    listen 2053 default_server;
+    server_name _;
+    access_log off;
+    error_log /dev/stderr warn;
+
+    location = /healthz {
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    location = __PRO__ {
+        proxy_pass http://127.0.0.1:8081;
+        include /etc/nginx/ws.inc;
+    }
+
+    location = __FLASH__ {
+        proxy_pass http://127.0.0.1:8082;
+        include /etc/nginx/ws.inc;
+    }
+
+    location = __FIRE__ {
+        proxy_pass http://127.0.0.1:8083;
+        include /etc/nginx/ws.inc;
+    }
+
+    location = __DIAMOND__ {
+        proxy_pass http://127.0.0.1:8084;
+        include /etc/nginx/ws.inc;
+    }
+
+    location = __NIGHT__ {
+        proxy_pass http://127.0.0.1:8085;
+        include /etc/nginx/ws.inc;
+    }
+
+    location / {
+        default_type text/plain;
+        return 404;
+    }
+}
